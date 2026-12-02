@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1026">
+<title>For Juu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1026'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23e8b4bc'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<!-- ================= EDIT TEXT BELOW: every message lives in this file ================= -->
+<canvas id="stars" aria-hidden="true"></canvas>
+<div id="loader"><span class="glow"></span></div>
+<div id="progress" aria-hidden="true"><i></i></div>
+<nav id="dots" aria-label="Progress"></nav>
+
+<!-- Screen 1: opening -->
+<section id="s1" class="screen center" data-title="Hello">
+  <span class="glow big"></span>
+  <h1>Hey, Juu.</h1>
+  <p class="lead">I made a little something for you. Take your time going through it.</p>
+  <button class="btn" id="openBtn">Open this for me</button>
+</section>
+
+<main id="main" hidden>
+<!-- Screen 2: message -->
+<section class="screen" data-title="Message">
+  <h2>There's something I need you to know.</h2>
+  <div class="prose seq">
+    <p>Juu, when you say you don't trust me, I won't lie — it genuinely hurts. Not because I want you to take those words back for my sake, but because your trust means so much to me.</p>
+    <p>I'm ready to give you everything I can: my honesty, my effort, my patience and my time. I don't want to simply ask you to trust me. I want to keep giving you reasons to.</p>
+  </div>
+</section>
+
+<!-- Screen 3: cards (front = title, back = message). Tap to flip. -->
+<section class="screen" data-title="Remember">
+  <h2>Things I want you to remember</h2>
+  <p class="hint">Tap each one.</p>
+  <div class="cards">
+    <button class="card" aria-pressed="false"><span class="face front">You can always ask me.</span><span class="face back">You never have to hesitate before asking me something that's bothering you. I'd rather have an uncomfortable conversation than have you sit with doubts alone.</span></button>
+    <button class="card" aria-pressed="false"><span class="face front">Your feelings matter.</span><span class="face back">I may not always understand immediately, but I will always try to understand what you're feeling. I don't want you to feel dismissed.</span></button>
+    <button class="card" aria-pressed="false"><span class="face front">I'll always explain.</span><span class="face back">You deserve clarity, not vague answers. If something makes you uncomfortable, talk to me. I'll be honest with you.</span></button>
+    <button class="card" aria-pressed="false"><span class="face front">I'll show you.</span><span class="face back">I know words aren't enough. Trust is built through consistency, and I want my actions to speak for me.</span></button>
+  </div>
+</section>
+
+<!-- Screen 4: check-in (stays in the browser; nothing is sent or stored) -->
+<section class="screen" data-title="Check-in">
+  <h2>Tell me what you need from me.</h2>
+  <div class="choices" role="group">
+    <button class="choice" data-r="0">I just want you to listen.</button>
+    <button class="choice" data-r="1">I need a little more reassurance.</button>
+    <button class="choice" data-r="2">I need some time.</button>
+  </div>
+  <p id="reply" class="reply" aria-live="polite"></p>
+  <template id="r0">Then I'll listen. You don't have to organise your thoughts or find the perfect words. Just tell me what's on your mind.</template>
+  <template id="r1">Then I'll reassure you. You can ask me again, even if you've asked before. I won't make you feel bad for needing that reassurance.</template>
+  <template id="r2">Take all the time you need. I won't rush you or force a conversation. I'll respect your space.</template>
+</section>
+
+<!-- Screen 5: labels -->
+<section class="screen center labels" data-title="Labels">
+  <h2 class="big-h">Even without a label...</h2>
+  <div class="prose seq">
+    <p>Even when you tell me that you're not my girlfriend, or that you don't have to care about what I do, I still care about how you feel.</p>
+    <p>You don't need a label for me to want you to feel secure with me. I feel responsible for reassuring you because you matter to me.</p>
+    <p>I'm not doing it because I have to. I'm doing it because I want to.</p>
+  </div>
+</section>
+
+<!-- Screen 6: letter -->
+<section class="screen center" data-title="Letter" id="last">
+  <p class="lead">One last thing...</p>
+  <div id="env" aria-hidden="true"><div class="flap"></div><div class="body"></div></div>
+  <button class="btn" id="letterBtn">Open my letter</button>
+  <div class="letterwrap" id="letterwrap"><article class="letter">
+    <p>Juu,</p>
+    <p>I don't know if a website can make you understand everything I feel, but I wanted to try.</p>
+    <p>I know I cannot demand your trust. I know saying that you can trust me doesn't automatically make it happen. But I want you to know that I'm willing to put in the effort, every single time.</p>
+    <p>I want to be someone you never feel hesitant to question, someone you can be completely honest with, and someone who never makes you feel silly for needing reassurance.</p>
+    <p>I care about you. A lot more than I can sometimes put into words.</p>
+    <p>And regardless of what we call this, I don't want you to ever feel that your emotions don't matter to me.</p>
+    <p>I want you to feel safe with me. Not because I asked you to, but because I showed you that you can.</p>
+    <p class="sign">With all my heart.</p>
+    <p class="end">Always here, Juu. <span class="glow beat"></span></p>
+    <button class="btn ghost" id="replay">Read it again</button>
+  </article></div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
